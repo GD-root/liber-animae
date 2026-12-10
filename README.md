@@ -39,3 +39,7 @@ O mesmo `index.html` também roda como artifact no Claude: lá ele usa o armazen
 
 A cada envio para a branch `main`, o fluxo `.github/workflows/publicar.yml` confere os arquivos e publica no
 GitHub Pages. Antes da primeira vez: Settings > Pages > Source: "GitHub Actions".
+
+## Direitos
+
+© 2026 GD-root. Todos os direitos reservados. Veja o arquivo [LICENSE](LICENSE): o código está visível, mas não é livre para copiar, republicar ou usar comercialmente.
