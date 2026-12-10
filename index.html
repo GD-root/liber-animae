@@ -392,7 +392,7 @@ body.float .postit .pb{max-height:none;flex:1}
 
 <div class="veil" id="vpick" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="hpick">
   <header><h2 id="hpick">Passagem bíblica</h2><button class="icon" data-close aria-label="Fechar">✕</button></header>
-  <div class="in" id="pin"></div>
+  <div class="in" id="pkin"></div>
   <div class="verses" id="pverses"></div>
   <footer><span class="hint" id="pcount">Toque nos versículos que quer guardar</span><button class="btn" id="pall">Capítulo inteiro</button><button class="btn pri" id="psave" disabled>Guardar passagem</button></footer>
 </div></div>
@@ -817,9 +817,9 @@ function openPicker(editId){
   $('#vpick').hidden=false;drawPicker();setTimeout(()=>$('#pref')?.focus(),30);
 }
 function drawPicker(){
-  if(!BIBLE){$('#pin').innerHTML=`<p class="hint">Carregando a Bíblia… <span id="prog"></span></p>`;$('#pverses').innerHTML='';return}
+  if(!BIBLE){$('#pkin').innerHTML=`<p class="hint">Carregando a Bíblia… <span id="prog"></span></p>`;$('#pverses').innerHTML='';return}
   const B=BIBLE[pk.b];
-  $('#pin').innerHTML=`<input class="search" id="pref" placeholder="Digite: Sl 23,1-4 · Lucas 1,46 · Jo 15" aria-label="Referência"><p class="hint" style="margin:-4px 0 0">Bíblia Sagrada, tradução católica do Pe. Matos Soares (73 livros, domínio público), em grafia brasileira.</p>
+  $('#pkin').innerHTML=`<input class="search" id="pref" placeholder="Digite: Sl 23,1-4 · Lucas 1,46 · Jo 15" aria-label="Referência"><p class="hint" style="margin:-4px 0 0">Bíblia Sagrada, tradução católica do Pe. Matos Soares (73 livros, domínio público), em grafia brasileira.</p>
   <details ${pk.edit?'':'open'}><summary class="sub2" style="cursor:pointer;min-height:32px">Livro: ${esc(B.n)} · Capítulo ${chLabel(pk.b,pk.c)}</summary>
    <p class="sub2">Antigo Testamento</p><div class="books">${BIBLE.slice(0,46).map((b,i)=>`<button class="bk" data-b="${i}" aria-pressed="${i===pk.b}" title="${esc(b.n)}">${esc(b.a)}</button>`).join('')}</div>
    <p class="sub2">Novo Testamento</p><div class="books">${BIBLE.slice(46).map((b,i)=>`<button class="bk" data-b="${i+46}" aria-pressed="${i+46===pk.b}" title="${esc(b.n)}">${esc(b.a)}</button>`).join('')}</div>
@@ -1118,7 +1118,7 @@ document.addEventListener('input',e=>{
   if(t.id==='title'){n.title=t.value;queueSave(n)}
   if(t.id==='prop'){n.prop=t.value;queueSave(n)}
   if(t.id==='date'&&t.value){n.date=t.value;queueSave(n)}
-  if(t.id==='pref'){const r=parseRef(t.value);if(r){const ch=r.b!==pk.b||r.c!==pk.c;pk.b=r.b;pk.c=r.c;if(r.v.size)pk.sel=r.v;else if(ch)pk.sel=new Set();drawVerses();document.querySelectorAll('#pin [data-b]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===pk.b));const s=$('summary.sub2');if(s)s.textContent=`Livro: ${BIBLE[pk.b].n} · Capítulo ${chLabel(pk.b,pk.c)}`;const f=pk.sel.size&&$(`.vs[data-v="${[...pk.sel][0]}"]`);f&&f.scrollIntoView({block:'nearest'})}}
+  if(t.id==='pref'){const r=parseRef(t.value);if(r){const ch=r.b!==pk.b||r.c!==pk.c;pk.b=r.b;pk.c=r.c;if(r.v.size)pk.sel=r.v;else if(ch)pk.sel=new Set();drawVerses();document.querySelectorAll('#pkin [data-b]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===pk.b));const s=$('summary.sub2');if(s)s.textContent=`Livro: ${BIBLE[pk.b].n} · Capítulo ${chLabel(pk.b,pk.c)}`;const f=pk.sel.size&&$(`.vs[data-v="${[...pk.sel][0]}"]`);f&&f.scrollIntoView({block:'nearest'})}}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='intform')return;e.preventDefault();const i=$('#intin'),v=i.value.trim();if(!v)return;ints.unshift({id:uid(),t:v.slice(0,200),d:today()});i.value='';saveInts();$('#intin').focus()});
 document.addEventListener('paste',e=>{if(e.target.closest&&e.target.closest('#ed')){e.preventDefault();const tx=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,tx)}});
