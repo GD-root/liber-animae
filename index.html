@@ -447,15 +447,53 @@ button:focus-visible,label.icon:focus-visible,.date:focus-visible{outline:none;b
 @media(prefers-reduced-motion:reduce){button,.btn,.icon,label.icon{transition:none}.newmenu:not([hidden]) button{animation:none}}
 /* ---------- modo claro / escuro escolhido pela pessoa ---------- */
 :root[data-modo=claro]{color-scheme:light}:root[data-modo=escuro]{color-scheme:dark}
-.modo{display:flex;align-items:center;gap:12px;margin:0 0 4px}
-.mlb{font-weight:700;font-size:15px}
-.seg3{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid var(--edge)}
-.seg3 button{height:40px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 14px var(--body);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;min-width:0;white-space:nowrap}
-.seg3 button[aria-checked=true]{background:var(--surface);color:var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.1),0 4px 12px color-mix(in srgb,var(--acc) 18%,transparent)}
-@media(max-width:400px){.seg3 button svg{display:none}}
 /* caderno à noite: continua papel, só mais suave */
 body.escuro.sc-normal .sheet{color-scheme:light;color:var(--ink);--paper:#ece2cc;border-color:#d8c9a8;box-shadow:0 2px 0 #d9cdb2,0 4px 0 #cbbd9e,0 24px 50px rgba(0,0,0,.55)}
 body.escuro.sc-normal .ed{background-image:repeating-linear-gradient(transparent 0 31px,#b9cbe0 31px 32px)}
+/* ---------- cenas à noite ---------- */
+#scene .vela-n{display:none;overflow:visible}
+body.escuro #scene.sc-normal>.vela-n{display:block;position:absolute;top:calc(var(--ebh,60px) - 34px);right:max(-10px,calc(50% - 400px));width:170px;height:184px}
+html body.escuro.sc-normal{--vx:calc(100% - max(-10px,calc(50% - 400px)) - 85px);--vy:calc(var(--ebh,60px) + 16px);background:radial-gradient(circle at var(--vx) var(--vy),rgba(255,170,70,.34),rgba(255,140,50,.10) 260px,transparent 560px),radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6)),repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 2px,transparent 2px 160px),repeating-linear-gradient(92deg,rgba(255,220,180,.04) 0 2px,transparent 2px 9px,rgba(0,0,0,.1) 9px 12px,transparent 12px 23px),linear-gradient(160deg,#3a2416,#120904) fixed}
+body.escuro.sc-normal .sheet{margin-top:150px;box-shadow:0 2px 0 #d9cdb2,0 4px 0 #cbbd9e,0 24px 50px rgba(0,0,0,.6),0 -30px 90px -20px rgba(255,170,70,.35)}
+@media(min-width:1140px){body.escuro #scene.sc-normal>.vela-n{top:430px;right:auto;left:calc(50% - 360px - 235px);width:240px;height:260px}html body.escuro.sc-normal{--vx:calc(50% - 475px);--vy:500px}body.escuro.sc-normal .sheet{margin-top:34px}}
+html body.escuro.sc-lectio{background:linear-gradient(#0c0610,#07040a 60%,#050308) fixed}
+html body.escuro.sc-oracao{background:linear-gradient(#101a1e,#0b1016 330px,#090c11) fixed}
+#scene .orante.noite{filter:brightness(.92) saturate(.85)}
+@keyframes la-tw{from{opacity:.25}to{opacity:1}}
+#scene .tw{animation:la-tw 2.4s ease-in-out infinite alternate}#scene .tw:nth-child(3n){animation-duration:3.4s}
+/* ---------- botões de baixo: + no meio, bolinhas de cor sólida ---------- */
+.newmenu .nt{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.newmenu small{display:block;font:400 12.5px/1.25 var(--body);color:var(--muted);margin-top:4px}
+.fabr{display:contents}
+#intbtn,#exbtn,#new{position:fixed;bottom:calc(34px + env(safe-area-inset-bottom));z-index:6;padding:0;border:0;border-radius:50%;justify-content:center;transition:transform .2s var(--ease),filter .2s}
+#intbtn,#exbtn{width:56px;height:56px;min-width:0;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+#intbtn{--c2:#c4901f;left:calc(50% - 128px)}
+#exbtn{--c2:#6d45ad;left:calc(50% + 72px)}
+.fab2{background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--c2) 55%,#fff),var(--c2) 58%,color-mix(in srgb,var(--c2) 72%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px color-mix(in srgb,var(--c2) 45%,transparent),0 2px 5px rgba(0,0,0,.18)}
+.fab2 svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+#new{left:50%;margin-left:-35px;bottom:calc(31px + env(safe-area-inset-bottom));width:70px;height:70px;color:#fff;background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--accent) 55%,#fff),var(--accent) 58%,color-mix(in srgb,var(--accent) 70%,#000));box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px color-mix(in srgb,var(--accent) 50%,transparent)}
+#new svg{width:26px;height:26px}
+.fab2:hover,#new:hover{transform:translateY(-3px);filter:brightness(1.08);border:0}
+.fab2:active,#new:active{transform:scale(.93)}
+#intbtn span,#exbtn span,#new span{display:block!important;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:700 11.5px var(--body);color:var(--muted);white-space:nowrap;pointer-events:none}
+#new span{margin-top:7px}
+.fab[aria-expanded=true] svg{transform:rotate(45deg)}
+body:not(.editing)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:150px;background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 62%);pointer-events:none;z-index:5}
+.newmenu{left:max(12px,calc(50% - 250px));right:max(12px,calc(50% - 250px));bottom:calc(122px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.newmenu[hidden]{display:none}
+.newmenu .c-normal{--cv:#3f74b0}.newmenu .c-lectio{--cv:#b8283f}.newmenu .c-oracao{--cv:#d48a10}
+.newmenu button{height:auto;min-height:118px;flex-direction:column;justify-content:center;padding:14px 6px 12px;border-radius:22px;text-align:center;gap:9px;background:var(--surface);border:1px solid var(--edge);border-top:3px solid var(--cv);font-size:16.5px;line-height:1.1;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 14px 34px rgba(20,10,5,.2)}
+.newmenu button:hover{transform:translateY(-3px);border-color:var(--edge);border-top-color:var(--cv)}
+.newmenu .badge{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--cv) 55%,#fff),var(--cv) 60%,color-mix(in srgb,var(--cv) 72%,#000));color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--cv) 40%,transparent)}
+@media(max-width:400px){.newmenu small{display:none}.newmenu button{min-height:96px}}
+/* ---------- seletor de modo compacto no topo das configurações ---------- */
+.modo3{display:flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid var(--edge)}
+.modo3 button{width:34px;height:32px;border:0;border-radius:999px;background:none;color:var(--muted);display:grid;place-items:center;padding:0;font:800 15px var(--body)}
+.modo3 button[aria-checked=true]{background:var(--surface);color:var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.12),0 3px 10px color-mix(in srgb,var(--acc) 20%,transparent)}
+.instbox{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:18px;background:color-mix(in srgb,var(--acc) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+.instbox img{width:44px;height:44px;border-radius:12px;flex:none}
+.instbox .tx{flex:1;min-width:0;line-height:1.3}.instbox .tx b{display:block;font-size:15.5px}.instbox .tx span{font-size:13.5px;color:var(--muted)}
+.instbox .go{flex:none;height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--grad);color:var(--on);font:700 14.5px var(--body);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
 </style>
 </head>
 <body>
@@ -546,9 +584,8 @@ body.escuro.sc-normal .ed{background-image:repeating-linear-gradient(transparent
 </div></div>
 
 <div class="veil" id="vset" hidden><div class="dlg sm" role="dialog" aria-modal="true" aria-labelledby="hset">
-  <header><h2 id="hset">Configurações</h2><button class="icon" data-close aria-label="Fechar">✕</button></header>
+  <header><h2 id="hset">Configurações</h2><div class="modo3" role="radiogroup" aria-label="Modo claro ou escuro"><button data-modo="auto" role="radio" aria-label="Automático" title="Automático">A</button><button data-modo="claro" role="radio" aria-label="Claro" title="Claro"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button><button data-modo="escuro" role="radio" aria-label="Escuro" title="Escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div><button class="icon" data-close aria-label="Fechar">✕</button></header>
   <div class="in bkp">
-   <div class="modo"><span class="mlb">Modo</span><div class="seg3" role="radiogroup" aria-label="Modo claro ou escuro"><button data-modo="auto" role="radio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>Automático</button><button data-modo="claro" role="radio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Claro</button><button data-modo="escuro" role="radio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Escuro</button></div></div>
    <button class="btn" id="openlook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.6" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.6" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1.4 0 2-1 2-2 0-.6-.3-1-.6-1.4-.3-.4-.6-.8-.6-1.4 0-1.1.9-2 2-2H17a5 5 0 0 0 5-5c0-4.4-4.5-8.2-10-8.2z"/></svg><span>Aparência<small>Temas católicos, cor, fundo e layout da lista</small></span></button>
    <button class="btn" id="bak"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1 0 8"/><path d="M12 12v8M9 17l3 3 3-3"/></svg><span>Backup<small>Baixar, copiar ou restaurar suas anotações</small></span></button>
    <div class="opt" id="deskopt" style="margin-top:6px"></div>
@@ -636,6 +673,8 @@ const FONTS=[['EB Garamond','Clássica'],['Source Sans 3','Moderna'],['Caveat','
 /* ---------- personalização ---------- */
 const CORES=[['#6B1F2E','Vinho petrino'],['#23498F','Mariano'],['#1F4D3A','Verde litúrgico'],['#8A6A1F','Dourado'],['#5B3A8C','Roxo'],['#B3261E','Vermelho'],['#b4537a','Rosa'],['#6b4f2c','Franciscano']];
 const FUNDOS=[['papel','Papel','#F8F3EC'],['cinza','Cinza','#f2f3f5'],['branco','Branco','#ffffff'],['cruzes','Cruzes',"#F8F3EC url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 6v10M6 11h10' stroke='%23a08b78' stroke-opacity='.45' stroke-width='1.4'/%3E%3C/svg%3E\")"],['aurora','Aurora','radial-gradient(circle at 20% 10%,#e9c9cf,transparent 60%),radial-gradient(circle at 90% 60%,#f0dfb0,transparent 55%),#F8F3EC']];
+const CATICO={normal:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',lectio:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1.3 6-1.3 9 .7 3-2 6-2 9-.7V19c-3-1.3-6-1.3-9 .7-3-2-6-2-9-.7z"/><path d="M12 6.2V19.7"/></svg>',oracao:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-10 4 5 3-3 6 8z"/><circle cx="16" cy="6" r="2.2"/></svg>'};
+const CATDESC={normal:'Pensamentos, retiros, homilias',lectio:'Ler, meditar, orar, contemplar',oracao:'Sua conversa com Deus'};
 const LAYS=[['lista','Linhas','<svg width="44" height="34" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="40" height="30" rx="5"/><path d="M2 12h40M2 22h40"/></svg>'],['cartoes','Cartões','<svg width="44" height="34" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="18" height="30" rx="4"/><rect x="24" y="2" width="18" height="30" rx="4"/></svg>'],['compacta','Compacta','<svg width="44" height="34" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h36M4 13h36M4 20h36M4 27h36"/></svg>']];
 /* ---------- temas católicos: símbolos desenhados (viewBox 200) ---------- */
 const star=(x,y,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return`<path d="${d}z" fill="currentColor" stroke="none"/>`};
@@ -703,7 +742,7 @@ function drawLit(){const L=lit(),el=$('#lit');if(!el)return;el.hidden=false;el.s
   el.innerHTML=`<i></i><span>${L.f?`<b>${esc(L.f)}</b> · ${esc(L.t)}`:`<b>${esc(L.t)}</b>${L.w?' · '+esc(L.w):''}`}</span>`}
 const PREF_DEF={modo:'auto',cor:'#6B1F2E',fundo:'papel',tema:null,img:null,layout:'lista',postit:null};
 let prefs={...PREF_DEF},prefTimer=0;
-function applyPrefs(){const r=document.documentElement;const md=['claro','escuro'].includes(prefs.modo)?prefs.modo:'auto';if(md==='auto')delete r.dataset.modo;else if(r.dataset.modo!==md)r.dataset.modo=md;document.querySelectorAll('[data-modo]').forEach(b=>{if(b!==r)b.setAttribute('aria-checked',b.dataset.modo===md)});document.body.classList.toggle('escuro',isDark());const c=prefs.cor==='lit'?LC[lit().c][0]:/^#[0-9a-f]{6}$/i.test(prefs.cor)?prefs.cor:PREF_DEF.cor;r.style.setProperty('--accent',c);
+function applyPrefs(){const r=document.documentElement;const md=['claro','escuro'].includes(prefs.modo)?prefs.modo:'auto';if(md==='auto')delete r.dataset.modo;else if(r.dataset.modo!==md)r.dataset.modo=md;document.querySelectorAll('[data-modo]').forEach(b=>{if(b!==r)b.setAttribute('aria-checked',b.dataset.modo===md)});document.body.classList.toggle('escuro',isDark());if(sceneCat)setScene(sceneCat);const c=prefs.cor==='lit'?LC[lit().c][0]:/^#[0-9a-f]{6}$/i.test(prefs.cor)?prefs.cor:PREF_DEF.cor;r.style.setProperty('--accent',c);
   const T=TEMAS.find(x=>x.id===prefs.tema);
   const ok=prefs.fundo==='foto'?!!(prefs.img&&okUrl(prefs.img.url)&&!String(prefs.img.url).startsWith('https://')):prefs.fundo==='tema'?!!T:FUNDOS.some(f=>f[0]===prefs.fundo);
   r.dataset.bg=ok?prefs.fundo:'papel';const iu=r.dataset.bg==='foto'?String(prefs.img.url):'';if(iu.startsWith('idb:')){r.style.setProperty('--img','none');idbUrl(iu).then(x=>{if(x&&String(prefs.img?.url)===iu)r.style.setProperty('--img',`url("${x}")`)}).catch(()=>{})}else r.style.setProperty('--img',iu?`url("${iu.replace(/["\\()]/g,'')}")`:'none');
@@ -905,37 +944,37 @@ function renderMain(){
 }
 
 /* ---------- cenários do editor: caderno, igreja, monte ---------- */
-let sceneCat=null;
+var sceneCat=null,sceneKey=null;
 function seeded(x){return()=>(x=x*16807%2147483647)/2147483647}
 function setScene(cat){
   if(!['normal','lectio','oracao'].includes(cat))cat=null;
   for(const k of ['normal','lectio','oracao'])document.body.classList.toggle('sc-'+k,cat===k);
-  if(cat===sceneCat)return;sceneCat=cat;
+  sceneCat=cat;const nt=!!cat&&document.body.classList.contains('escuro'),key=cat?cat+(nt?':n':''):null;if(key===sceneKey)return;sceneKey=key;
   clearTimeout(setScene.t);document.body.classList.toggle('sc-enter',!!cat);setScene.t=setTimeout(()=>document.body.classList.remove('sc-enter'),700);
-  const el=$('#scene');el.className=cat?'sc-'+cat:'';el.innerHTML=cat==='lectio'?SCENE_LECTIO():cat==='oracao'?SCENE_ORACAO():cat==='normal'?SCENE_MESA():'';
+  const el=$('#scene');el.className=cat?'sc-'+cat:'';el.innerHTML=cat==='lectio'?SCENE_LECTIO(nt):cat==='oracao'?(nt?SCENE_GETSEMANI():SCENE_ORACAO()):cat==='normal'?SCENE_MESA():'';
 }
-function SCENE_LECTIO(){
+function SCENE_LECTIO(nt){
   const r=seeded(11),G=['#c8343c','#2f5fb3','#e2b13c','#3c8f5a','#7a3fa0','#d9683a','#2f5fb3'];
   const win=cx=>{const w=70,x=cx-w/2,top=58,bot=218,id='lw'+cx;let c='';
-    for(let y=top-36;y<bot;y+=15)for(let i=0;i<5;i++)c+=`<rect x="${x+i*14}" y="${y}" width="14" height="15" fill="${G[Math.floor(r()*G.length)]}" opacity="${(.62+r()*.38).toFixed(2)}"/>`;
+    for(let y=top-36;y<bot;y+=15)for(let i=0;i<5;i++)c+=`<rect x="${x+i*14}" y="${y}" width="14" height="15" fill="${G[Math.floor(r()*G.length)]}" opacity="${((.62+r()*.38)*(nt?.42:1)).toFixed(2)}"/>`;
     const a=`M${x} ${bot}V${top}Q${x} ${top-26} ${cx} ${top-40}Q${x+w} ${top-26} ${x+w} ${top}V${bot}Z`;
-    return`<clipPath id="${id}"><path d="${a}"/></clipPath><g clip-path="url(#${id})">${c}<path d="M${x} ${top-40}V${bot}M${x+14} ${top-40}V${bot}M${x+28} ${top-40}V${bot}M${x+42} ${top-40}V${bot}M${x+56} ${top-40}V${bot}" stroke="#1a0c14" stroke-width="1.6"/><path d="M${x} ${top+30}H${x+w}M${x} ${top+90}H${x+w}" stroke="#1a0c14" stroke-width="3"/></g><path d="${a}" fill="none" stroke="#c9a24a" stroke-width="3.5"/>
+    return`<clipPath id="${id}"><path d="${a}"/></clipPath><g clip-path="url(#${id})">${c}<path d="M${x} ${top-40}V${bot}M${x+14} ${top-40}V${bot}M${x+28} ${top-40}V${bot}M${x+42} ${top-40}V${bot}M${x+56} ${top-40}V${bot}" stroke="#1a0c14" stroke-width="1.6"/><path d="M${x} ${top+30}H${x+w}M${x} ${top+90}H${x+w}" stroke="#1a0c14" stroke-width="3"/></g>${nt?`<path d="${a}" fill="#1c2f6e" opacity=".35"/>`:''}<path d="${a}" fill="none" stroke="#c9a24a" stroke-width="3.5" opacity="${nt?.6:1}"/>
     <polygon class="bm" points="${x+8},${top+10} ${x+w-8},${top+10} ${cx+120},280 ${cx-10},280" fill="url(#lbeam)"/>`};
   let rose='';for(let i=0;i<12;i++){const a1=i*Math.PI/6,a2=a1+Math.PI/6,R=32;rose+=`<path d="M600 104L${(600+R*Math.cos(a1)).toFixed(1)} ${(104+R*Math.sin(a1)).toFixed(1)}A${R} ${R} 0 0 1 ${(600+R*Math.cos(a2)).toFixed(1)} ${(104+R*Math.sin(a2)).toFixed(1)}Z" fill="${['#c8343c','#2f5fb3','#e2b13c'][i%3]}" stroke="#1a0c14" stroke-width="1.5"/>`}
   const vela=x=>`<g><rect x="${x-3}" y="150" width="6" height="84" fill="url(#lbrass)"/><path d="M${x-16} 236h32l-6-10h-20z" fill="url(#lbrass)"/><path d="M${x-10} 152h20l-4-6h-12z" fill="url(#lbrass)"/>
     <rect x="${x-6}" y="112" width="12" height="36" rx="2" fill="#fbf4e2"/><rect x="${x+2}" y="112" width="4" height="36" fill="#e6dcc3"/>
-    <circle cx="${x}" cy="98" r="26" fill="url(#lhalo)"/><path class="fl" d="M${x} 90c5 7 6 12 0 20c-6-8-5-13 0-20z" fill="url(#lflame)"/><path d="M${x} 110v3" stroke="#3a2a1a" stroke-width="1.4"/></g>`;
+    <circle cx="${x}" cy="98" r="${nt?60:26}" fill="url(#lhalo)"/><path class="fl" d="M${x} 90c5 7 6 12 0 20c-6-8-5-13 0-20z" fill="url(#lflame)"/><path d="M${x} 110v3" stroke="#3a2a1a" stroke-width="1.4"/></g>`;
   return`<svg viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice"><defs>
-  <linearGradient id="lnave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f2e"/><stop offset=".65" stop-color="#3b1426"/><stop offset="1" stop-color="#2a0e1a"/></linearGradient>
-  <linearGradient id="lbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".34"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lnave" x1="0" y1="0" x2="0" y2="1">${nt?'<stop offset="0" stop-color="#05040c"/><stop offset=".65" stop-color="#120916"/><stop offset="1" stop-color="#0c0610"/>':'<stop offset="0" stop-color="#1b0f2e"/><stop offset=".65" stop-color="#3b1426"/><stop offset="1" stop-color="#2a0e1a"/>'}</linearGradient>
+  <linearGradient id="lbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nt?'#a9c2ff':'#ffe9b0'}" stop-opacity="${nt?.16:.34}"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
   <linearGradient id="lglory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
   <linearGradient id="lbrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f0cf72"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
   <linearGradient id="lwood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3214"/><stop offset=".4" stop-color="#9a5e2c"/><stop offset="1" stop-color="#4a2810"/></linearGradient>
-  <radialGradient id="lhalo"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lhalo"><stop offset="0" stop-color="#ffc85a" stop-opacity="${nt?.6:.55}"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
   <radialGradient id="lflame" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f07a1a"/></radialGradient>
   </defs>
   <rect width="1200" height="280" fill="url(#lnave)"/>
-  <g fill="#2b1530">${[215,385,815,985].map(x=>`<rect x="${x-12}" y="0" width="24" height="280"/><rect x="${x-12}" y="0" width="5" height="280" fill="#4a2a48"/>`).join('')}</g>
+  ${nt?'<ellipse cx="600" cy="190" rx="300" ry="120" fill="url(#lhalo)" opacity=".55"/>':''}<g fill="${nt?'#120a18':'#2b1530'}">${[215,385,815,985].map(x=>`<rect x="${x-12}" y="0" width="24" height="280"/><rect x="${x-12}" y="0" width="5" height="280" fill="${nt?'#2a1a2c':'#4a2a48'}"/>`).join('')}</g>
   ${[130,300,900,1070].map(win).join('')}
   <circle cx="600" cy="104" r="40" fill="#1a0c14"/>${rose}<circle cx="600" cy="104" r="34" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="600" cy="104" r="9" fill="#e2b13c" stroke="#c9a24a" stroke-width="2"/>
   <polygon class="bm" points="584,122 616,122 668,196 532,196" fill="url(#lglory)"/>
@@ -997,10 +1036,54 @@ function SCENE_ORACAO(){
   <path d="M-12 14C40 22 90 34 140 30C180 28 210 44 250 56M60 26C70 48 66 64 80 80M150 31C160 50 176 60 170 84" stroke="#4a3420" stroke-width="4" fill="none" stroke-linecap="round"/>
   ${folhas}
   </svg>`}
+function SCENE_GETSEMANI(){
+  const r=seeded(57);let est='',oliv='',muro='',jan='',capim='';
+  for(let i=0;i<90;i++){const x=r()*1200,y=r()*150,R=r()<.12?1.6:.5+r()*.8;est+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${R.toFixed(1)}" fill="#fff" opacity="${(.35+r()*.6).toFixed(2)}"${r()<.25?' class="tw"':''}/>`}
+  // muralhas de Jerusalém ao longe
+  const ML=780,MR=1210,MY=184;muro=`M${ML} 210V${MY}`;for(let x=ML;x<MR;x+=12)muro+=`H${x+6}V${MY-5}H${x+12}V${MY}`;muro+=`V210Z`;
+  const torres=[[812,26],[880,18],[968,34],[1060,22],[1150,30]].map(([x,h])=>`<path d="M${x-11} 210V${MY-h}h4v-5h4v5h6v-5h4v5h4V210Z"/>`).join('');
+  for(let i=0;i<22;i++){const x=ML+12+r()*(MR-ML-24),y=MY+6+r()*16;jan+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="3" height="4" fill="#ffc35a" opacity="${(.55+r()*.45).toFixed(2)}"/>`}
+  // oliveiras: tronco retorcido + copa prateada
+  const oli=(x,y,k)=>{let c='';for(let j=0;j<26;j++){const a=r()*6.28,d=r()*1;c+=`<circle cx="${(x+Math.cos(a)*d*58*k).toFixed(0)}" cy="${(y-62*k+Math.sin(a)*d*30*k).toFixed(0)}" r="${((10+r()*9)*k).toFixed(1)}" fill="${['#26362f','#33473c','#3f5648','#2c3e34'][Math.floor(r()*4)]}"/>`}
+    for(let j=0;j<10;j++){const a=r()*6.28,d=r();c+=`<circle cx="${(x+Math.cos(a)*d*50*k).toFixed(0)}" cy="${(y-74*k+Math.sin(a)*d*22*k).toFixed(0)}" r="${((2+r()*3)*k).toFixed(1)}" fill="#9fb4a8" opacity=".18"/>`}
+    return`<path d="M${x-10*k} ${y}C${x-6*k} ${y-20*k} ${x-18*k} ${y-34*k} ${x-8*k} ${y-50*k}C${x-2*k} ${y-58*k} ${x+10*k} ${y-46*k} ${x+4*k} ${y-30*k}C${x} ${y-18*k} ${x+12*k} ${y-8*k} ${x+14*k} ${y}Z" fill="#1a1410"/><path d="M${x-6*k} ${y-44*k}C${x-24*k} ${y-58*k} ${x-30*k} ${y-60*k} ${x-38*k} ${y-66*k}M${x+2*k} ${y-46*k}C${x+20*k} ${y-60*k} ${x+30*k} ${y-58*k} ${x+40*k} ${y-68*k}" stroke="#1a1410" stroke-width="${(5*k).toFixed(1)}" fill="none" stroke-linecap="round"/>${c}`};
+  oliv=oli(120,252,1.25)+oli(300,240,.9)+oli(430,238,.7)+oli(860,240,.8)+oli(1010,250,1.1)+oli(1160,256,1.3);
+  for(let i=0;i<40;i++){const x=r()*1200;if(x>540&&x<720)continue;const y=262+r()*18;capim+=`M${x.toFixed(0)} ${y.toFixed(0)}q${(r()*6-3).toFixed(1)} -8 ${(r()*8-4).toFixed(1)} -${(10+r()*10).toFixed(0)}`}
+  return`<svg viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice"><defs>
+  <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03061a"/><stop offset=".55" stop-color="#0e1b44"/><stop offset="1" stop-color="#2b3d6e"/></linearGradient>
+  <radialGradient id="gmoon"><stop offset="0" stop-color="#e8efff" stop-opacity=".55"/><stop offset=".35" stop-color="#b9c9ff" stop-opacity=".18"/><stop offset="1" stop-color="#b9c9ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".0"/><stop offset=".25" stop-color="#fff2c8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe7a8" stop-opacity=".05"/></linearGradient>
+  <radialGradient id="gglow"><stop offset="0" stop-color="#fff0c0" stop-opacity=".5"/><stop offset="1" stop-color="#fff0c0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="grock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d5a66"/><stop offset=".5" stop-color="#34323d"/><stop offset="1" stop-color="#1c1b22"/></linearGradient>
+  </defs>
+  <rect width="1200" height="280" fill="url(#gsky)"/>
+  <g>${est}</g>
+  <circle cx="770" cy="46" r="100" fill="url(#gmoon)"/><circle cx="770" cy="46" r="17" fill="#f4f1e2"/><circle cx="765" cy="41" r="3.2" fill="#d9d5c2" opacity=".6"/><circle cx="775" cy="52" r="2.4" fill="#d9d5c2" opacity=".5"/>
+  <path d="M0 200L90 182L190 194L300 176L420 196L560 186L700 198L820 180L960 190L1080 176L1200 188V240H0Z" fill="#1b2542"/>
+  <g fill="#232b47">${muro?`<path d="${muro}"/>`:''}${torres}<path d="M988 ${MY-34}a20 20 0 0 1 40 0z"/><rect x="986" y="${MY-34}" width="44" height="40"/></g>${jan}
+  <path d="M0 210Q300 198 600 206T1200 204V280H0Z" fill="#101a1e"/>
+  ${oliv}
+  <path d="M-10 282C20 240 90 230 160 240C220 232 280 244 310 282ZM900 282C930 242 1010 232 1080 240C1140 236 1190 248 1210 282Z" fill="#14141a"/>
+  <polygon class="bm" points="560,0 690,0 680,210 570,210" fill="url(#gceu)"/>
+  <path d="M510 284C520 226 574 200 650 198C724 194 786 214 820 284Z" fill="url(#grock)"/>
+  <path d="M540 222C570 204 610 198 650 198C690 196 734 202 762 212" stroke="#d7ddf5" stroke-width="2" fill="none" opacity=".35"/>
+  <circle cx="620" cy="148" r="78" fill="url(#gglow)"/>
+  <ellipse cx="624" cy="203" rx="44" ry="5" fill="#000" opacity=".5"/>
+  <image class="orante noite" href="jesus-orando.webp" x="574" y="95" width="98" height="109" preserveAspectRatio="xMidYMax meet"/>
+  <path d="${capim}" stroke="#4d5a52" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".85"/>
+  </svg>`}
 function SCENE_MESA(){
   let contas='';for(let i=0;i<40;i++){const a=i/40*Math.PI*2;contas+=`<circle cx="${(90+62*Math.cos(a)).toFixed(1)}" cy="${(110+78*Math.sin(a)).toFixed(1)}" r="${i%10===0?6:4.2}" fill="${i%10===0?'#c9a24a':'#7a1c2e'}"/>`}
   for(let i=1;i<6;i++)contas+=`<circle cx="90" cy="${188+i*11}" r="${i===1||i===5?6:4.2}" fill="${i===1||i===5?'#c9a24a':'#7a1c2e'}"/>`;
-  return`<svg class="mesa-e" viewBox="0 0 180 320" width="180" height="320"><path d="M90 32a62 78 0 1 0 .1 0" fill="none" stroke="#5a3a1e" stroke-width="1.2"/>${contas}<path d="M90 252v50M78 266h24" stroke="#c9a24a" stroke-width="6" stroke-linecap="round"/><path d="M90 252v50M78 266h24" stroke="#f3d88a" stroke-width="2" stroke-linecap="round"/></svg>
+  return`<svg class="vela-n" viewBox="0 0 240 260" width="240" height="260"><defs><radialGradient id="vhalo"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".75"/><stop offset=".35" stop-color="#ff9e3a" stop-opacity=".25"/><stop offset="1" stop-color="#ff9e3a" stop-opacity="0"/></radialGradient><radialGradient id="vfl" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f07a1a"/></radialGradient><linearGradient id="vwax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4d6"/><stop offset=".55" stop-color="#f3e2b8"/><stop offset="1" stop-color="#c9b07a"/></linearGradient><linearGradient id="vbr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5418"/><stop offset=".45" stop-color="#e9c466"/><stop offset="1" stop-color="#6d4a14"/></linearGradient></defs>
+   <circle cx="120" cy="70" r="118" fill="url(#vhalo)"/>
+   <ellipse cx="120" cy="238" rx="62" ry="12" fill="#000" opacity=".35"/>
+   <path d="M64 226h112c0 10-24 16-56 16s-56-6-56-16z" fill="url(#vbr)"/><ellipse cx="120" cy="226" rx="56" ry="9" fill="#f0cf72"/><ellipse cx="120" cy="226" rx="44" ry="6" fill="#a37a2a"/><path d="M176 226c14-2 22 4 20 12-2 7-12 8-18 4" fill="none" stroke="url(#vbr)" stroke-width="5"/>
+   <path d="M100 222V104c0-3 3-5 6-4c4 1 10 2 14 0c4-2 10-1 14 1c3 1 6 3 6 6V222z" fill="url(#vwax)"/>
+   <path d="M128 102c3 0 6 2 6 5v14c0 4-4 4-4 0v-8c0-3-2-4-2-6z" fill="#fff8e6"/><path d="M104 104c0 0-2 10 0 18c1 4 4 4 4 0v-16z" fill="#fff8e6"/>
+   <path d="M120 102v-9" stroke="#2a1a0c" stroke-width="2" stroke-linecap="round"/>
+   <path class="fl" d="M120 52c9 13 12 24 0 42c-12-18-9-29 0-42z" fill="url(#vfl)"/><path d="M120 74c3 5 4 9 0 16c-4-7-3-11 0-16z" fill="#fff" opacity=".85"/>
+  </svg><svg class="mesa-e" viewBox="0 0 180 320" width="180" height="320"><path d="M90 32a62 78 0 1 0 .1 0" fill="none" stroke="#5a3a1e" stroke-width="1.2"/>${contas}<path d="M90 252v50M78 266h24" stroke="#c9a24a" stroke-width="6" stroke-linecap="round"/><path d="M90 252v50M78 266h24" stroke="#f3d88a" stroke-width="2" stroke-linecap="round"/></svg>
   <svg class="mesa-d" viewBox="0 0 200 340" width="200" height="340">
    <g transform="rotate(7 100 90)"><rect x="24" y="20" width="150" height="140" fill="#ffe680"/><rect x="24" y="20" width="150" height="22" fill="#ffd94d"/><path d="M44 74h110M44 98h96M44 122h104" stroke="#d4b04a" stroke-width="2"/><path d="M150 132l10 0l-2 4" stroke="none"/><text x="44" y="70" font-family="Caveat,cursive" font-size="20" fill="#5a3a1e">Rezar o terço</text><text x="44" y="118" font-family="Caveat,cursive" font-size="20" fill="#5a3a1e">às 18h ✓</text></g>
    <g transform="rotate(-24 100 260)"><rect x="20" y="250" width="150" height="16" rx="2" fill="#f2c230"/><rect x="20" y="250" width="150" height="5" fill="#f9d867"/><rect x="2" y="250" width="18" height="16" rx="3" fill="#e98a9a"/><rect x="18" y="249" width="10" height="18" fill="#b9b9c2"/><path d="M170 250l22 8-22 8z" fill="#e9c08f"/><path d="M186 256l6 2-6 2z" fill="#3a3a3a"/></g>
@@ -1140,7 +1223,9 @@ async function initDesk(){if(!window.claude?.use)return;let d=null;try{d=await c
     else{const o=await d.window.getOptions();if(Object.keys(o.options||{}).length)await d.window.setOptions({})}}catch(e){if(fl){localStorage.removeItem(FK);document.body.classList.remove('float')}}
   renderPostit()}
 async function drawDesk(){const el=$('#deskopt');if(!el)return;
-  if(STANDALONE){el.innerHTML=`<h3>Instalar o app</h3>`+(installed()?`<p class="hint" style="margin:0">O Liber Animae está instalado neste aparelho.${canPip()?' No post-it, toque em flutuar para ele ficar por cima das outras janelas.':''}</p>`:instPrompt?`<p class="hint" style="margin:0 0 8px">Abre mais rápido e funciona sem internet.</p><button class="btn" id="instok">Instalar o Liber Animae</button>`:isIOS()?`<p class="hint" style="margin:0">No Safari, toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>`:`<p class="hint" style="margin:0">No Chrome, abra o menu (três pontinhos) e toque em <b>Instalar app</b>. No iPhone, use o Safari: Compartilhar e <b>Adicionar à Tela de Início</b>.</p>`)+(canPip()&&!installed()?`<p class="hint" style="margin:8px 0 0">No computador, o post-it pode flutuar por cima das outras janelas.</p>`:'');return}let st='unavailable';try{st=desk?.window?'app':await desk?.install?.state()||'unavailable'}catch(e){}
+  if(STANDALONE){const SH='<svg viewBox="0 0 24 24" width="15" height="15" aria-label="Compartilhar" role="img" style="vertical-align:-2px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    el.innerHTML=`<h3>Instalar o app</h3>`+(installed()?`<div class="instbox"><img src="icone-192.png" alt=""><div class="tx"><b>Já está instalado</b><span>O Liber Animae está na tela inicial deste aparelho.${canPip()?' No post-it, toque em flutuar para ele ficar por cima das outras janelas.':''}</span></div></div>`
+     :`<div class="instbox"><img src="icone-192.png" alt=""><div class="tx"><b>Quer instalar?</b><span>Abre mais rápido e funciona sem internet.</span></div>${isIOS()?'':'<button class="go" id="instok">Instalar</button>'}</div><p class="hint" id="insthelp" style="margin:8px 2px 0"${isIOS()?'':' hidden'}>${isIOS()?'No Safari, toque em '+SH+' e depois em <b>Adicionar à Tela de Início</b>.':'No Chrome ou Edge, abra o menu (três pontinhos) e toque em <b>Instalar app</b>. No iPhone, use o Safari: '+SH+' e <b>Adicionar à Tela de Início</b>.'}</p>`);return}let st='unavailable';try{st=desk?.window?'app':await desk?.install?.state()||'unavailable'}catch(e){}
   el.innerHTML=`<h3>No computador</h3>`+(st==='app'?`<p class="hint" style="margin:0">Você está no app. Abra uma anotação, cole como post-it e toque em ${ICON.float.replace(/width="18" height="18"/,'width="14" height="14"')} para ela flutuar sobre as outras janelas.</p>`
    :st==='available'||st==='installed'?`<p class="hint" style="margin:0 0 8px">Instalado pelo app do Claude no computador, o post-it pode flutuar por cima de todas as janelas.</p><button class="btn" id="${st==='installed'&&desk.install.open?'deskopen':'deskinst'}">${st==='installed'?'Abrir o app':'Instalar no computador'}</button> <span class="hint" id="deskmsg"></span>`
    :`<p class="hint" style="margin:0">No app do Claude para computador dá para instalar o Liber Animae; aí o post-it flutua sobre as outras janelas. No celular, o post-it fica na tela dentro do caderno.</p>`)}
@@ -1254,7 +1339,7 @@ function setPref(k,v){prefs={...prefs,[k]:v};savePrefs();drawCfg();renderList()}
 /* ---------- eventos ---------- */
 function openNote(id){homeY=scrollY;cur=id;open=false;render();scrollTo(0,0)}
 function newNote(cat){const n={id:uid(),cat,title:'',body:'',html:'',date:today(),passages:[],media:[],created:Date.now()};if(examples&&!notes.length)examples=false;notes.push(n);$('#vcat').hidden=true;menu(false);queueSave(n);openNote(n.id);setTimeout(()=>$('#title')?.focus(),30)}
-$('#newmenu').innerHTML=['normal','lectio','oracao'].map(k=>`<button class="c-${k}" data-new="${k}"><span class="badge">${CATS[k].s}</span>${CATS[k].one}</button>`).join('');
+$('#newmenu').innerHTML=['normal','lectio','oracao'].map(k=>`<button class="c-${k}" data-new="${k}"><span class="badge">${CATICO[k]}</span><span class="nt">${CATS[k].one}<small>${CATDESC[k]}</small></span></button>`).join('');
 function menu(on){$('#newmenu').hidden=!on;$('#new').setAttribute('aria-expanded',on)}
 $('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="cc c-${k}" data-new="${k}"><span class="badge">${v.s}</span><b>${v.one}</b><span>${v.d}${WORD(k)?' · com passagens bíblicas e propósito':''}</span></button>`).join('');
 try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
@@ -1278,7 +1363,7 @@ document.addEventListener('click',e=>{
   if(t.id==='pinreset'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Toque de novo para apagar tudo';return}conf={salt:'',check:null,items:[]};exKey=null;exOpen={};saveConf();$('#vpin').hidden=true;drawExam();return}
   if(t.dataset.pen){const i=conf.items.find(x=>x.id===t.dataset.pen);if(i){if(i.pen)delete i.pen;else i.pen=true;saveConf();drawExam()}return}
   if(t.dataset.rmc){if(!t.dataset.sure){t.dataset.sure=1;t.classList.add('sure');t.textContent='Apagar?';return}conf.items=conf.items.filter(x=>x.id!==t.dataset.rmc);delete exOpen[t.dataset.rmc];saveConf();drawExam();return}
-  if(t.id==='instok'){instalar();return}
+  if(t.id==='instok'){if(instPrompt)instalar();else $('#insthelp')?.removeAttribute('hidden');return}
   if(t.id==='instx'){fecharBalao(14);return}
   if(t.id==='openlook'){$('#vset').hidden=true;drawCfg();$('#vcfg').hidden=false;return}
   if(t.dataset.ok){const i=ints.find(x=>x.id===t.dataset.ok);if(i){if(i.ok){delete i.ok;delete i.okd}else{i.ok=true;i.okd=today()}saveInts()}return}
