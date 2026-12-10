@@ -1,0 +1,45 @@
+# Confere e publica o Liber Animae no GitHub Pages a cada envio para a branch main.
+# Antes da primeira vez: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Conferir os arquivos
+        run: |
+          python3 -c "import json; b=json.load(open('biblia-catolica.json'))['books']; assert len(b)==73, len(b); json.load(open('manifest.webmanifest')); print('Bíblia com', len(b), 'livros')"
+          for f in index.html sw.js icone-180.png icone-192.png icone-512.png icone-512-mascara.png; do test -s "$f" || { echo "Falta $f"; exit 1; }; done
+      - name: Separar o que vai para o site
+        run: |
+          mkdir site
+          cp index.html sw.js manifest.webmanifest biblia-catolica.json icone-*.png site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  publicar:
+    needs: verificar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
