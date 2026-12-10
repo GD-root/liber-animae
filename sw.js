@@ -1,7 +1,7 @@
 /* Guarda o app no aparelho para abrir sem internet.
    Mude VERSAO a cada publicação que altere a Bíblia ou os ícones (a página em si sempre busca a versão nova quando há internet). */
-const VERSAO = "liber-animae-1";
-const ARQUIVOS = ["./", "index.html", "biblia-catolica.json", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"];
+const VERSAO = "liber-animae-2";
+const ARQUIVOS = ["./", "index.html", "biblia-catolica.json", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "jesus-orando.webp"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));

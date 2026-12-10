@@ -26,7 +26,7 @@ jobs:
       - name: Separar o que vai para o site
         run: |
           mkdir site
-          cp index.html sw.js manifest.webmanifest biblia-catolica.json icone-*.png site/
+          cp index.html sw.js manifest.webmanifest biblia-catolica.json icone-*.png jesus-orando.webp site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
