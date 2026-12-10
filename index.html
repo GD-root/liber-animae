@@ -908,7 +908,7 @@ function SCENE_ORACAO(){
   <linearGradient id="ohill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7a2a"/><stop offset="1" stop-color="#1f3f1c"/></linearGradient>
   <linearGradient id="orock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b59a80"/><stop offset=".5" stop-color="#7a6a60"/><stop offset="1" stop-color="#4a403c"/></linearGradient>
   <linearGradient id="otun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#e4cfa9"/></linearGradient>
-  <linearGradient id="oman" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8321f"/><stop offset="1" stop-color="#7e1712"/></linearGradient>
+  <radialGradient id="oglow"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient><linearGradient id="oman" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8321f"/><stop offset="1" stop-color="#7e1712"/></linearGradient>
   </defs>
   <rect width="1200" height="280" fill="url(#osky)"/>
   <rect width="1200" height="280" fill="url(#owarm)"/>
@@ -928,8 +928,9 @@ function SCENE_ORACAO(){
   <path d="M510 284C520 226 574 200 650 198C724 194 786 214 820 284Z" fill="url(#orock)"/>
   <path d="M530 226C560 206 610 198 650 198C690 196 734 202 762 212" stroke="#f2c98a" stroke-width="2.4" fill="none" opacity=".75"/>
   <path d="M600 240c20 6 50 4 70-4M690 254c18 2 40-2 52-10" stroke="#4a3f3a" stroke-width="1.6" fill="none" opacity=".6"/>
-  <ellipse cx="616" cy="206" rx="70" ry="7" fill="#2a1c14" opacity=".45"/>
-  <image class="orante" href="jesus-orando.webp" x="548" y="42" width="148" height="164" preserveAspectRatio="xMidYMax meet"/>
+  <circle cx="618" cy="150" r="70" fill="url(#oglow)"/>
+  <ellipse cx="624" cy="203" rx="44" ry="5" fill="#2a1c14" opacity=".5"/>
+  <image class="orante" href="jesus-orando.webp" x="574" y="95" width="98" height="109" preserveAspectRatio="xMidYMax meet"/>
   <path d="${capim}" stroke="#d6b552" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".85"/>
   <path d="M-12 14C40 22 90 34 140 30C180 28 210 44 250 56M60 26C70 48 66 64 80 80M150 31C160 50 176 60 170 84" stroke="#4a3420" stroke-width="4" fill="none" stroke-linecap="round"/>
   ${folhas}
